@@ -1,0 +1,5 @@
+<?php include APP_PATH.'/resources/views/layouts/main.php'; ?>
+<div class="card"><div class="card-header d-flex justify-content-between"><h3>Sanctioned Leaves</h3><a href="<?= APP_URL ?>sanctioned-leaves/create" class="btn btn-primary btn-sm" style="border-radius:8px; box-shadow:0 2px 8px rgba(79,70,229,0.2);"><i class="fas fa-plus me-1"></i>Create</a></div>
+<div class="card-body"><table id="dt" class="table table-bordered"><thead><tr><th>ID</th><th>Year</th><th>Leave Type</th><th>Days</th><th>Applicable</th><th>Action</th></tr></thead></table></div></div>
+<script>$(function(){$('#dt').DataTable({processing:true,serverSide:true,ajax:'<?= APP_URL ?>api/sanctioned-leaves',columns:[{data:'id'},{data:'year_name'},{data:'leave_code'},{data:'sanctioned_days'},{data:'applicable_to'},{data:'action',orderable:false,searchable:false}],dom:'Blfrtip',buttons:['copyHtml5','csvHtml5','excelHtml5','pdfHtml5','print'],responsive:true,pageLength:25});});</script>
+<?php include APP_PATH.'/resources/views/layouts/footer.php'; ?>

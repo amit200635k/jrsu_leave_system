@@ -1,0 +1,4 @@
+<?php include APP_PATH.'/resources/views/layouts/main.php'; ?>
+<div class="card"><div class="card-header"><h3>Faculty Detail: <?= e($faculty['full_name']??'') ?></h3></div><div class="card-body"><table id="detailTable" class="table table-bordered"><thead><tr><th>Year</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Remarks</th></tr></thead><tbody><?php foreach($details as $d): ?><tr><td><?= e($d['year_name']) ?></td><td><?= e($d['leave_code']) ?></td><td><?= e($d['from_date']) ?></td><td><?= e($d['to_date']) ?></td><td><?= (int)$d['number_of_days'] ?></td><td><?= e($d['remarks']??'') ?></td></tr><?php endforeach; ?></tbody></table></div></div>
+<script>$(function(){$('#detailTable').DataTable({dom:'Blfrtip',buttons:['csvHtml5','excelHtml5','pdfHtml5'],responsive:true});});</script>
+<?php include APP_PATH.'/resources/views/layouts/footer.php'; ?>

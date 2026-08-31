@@ -1,0 +1,20 @@
+<?php
+if(!defined('APP_PATH')) define('APP_PATH', dirname(__DIR__, 2));
+if(!defined('APP_URL')) define('APP_URL', rtrim(getenv('APP_URL') ?: 'http://localhost:81/jrsu_leave_system/public/', '/') . '/');
+if(!defined('DB_HOST')) define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+if(!defined('DB_PORT')) define('DB_PORT', getenv('DB_PORT') ?: '3306');
+if(!defined('DB_DATABASE')) define('DB_DATABASE', getenv('DB_DATABASE') ?: 'leave_management');
+if(!defined('DB_USERNAME')) define('DB_USERNAME', getenv('DB_USERNAME') ?: 'leave_app');
+if(!defined('DB_PASSWORD')) define('DB_PASSWORD', getenv('DB_PASSWORD') ?: '');
+if(!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
+if(!defined('DB_COLLATE')) define('DB_COLLATE', 'utf8mb4_unicode_ci');
+if(!defined('APP_TIMEZONE')) define('APP_TIMEZONE', getenv('APP_TIMEZONE') ?: 'Asia/Kolkata');
+if(!defined('SESSION_TIMEOUT')) define('SESSION_TIMEOUT', (int)(getenv('SESSION_TIMEOUT') ?: 1800));
+if(!defined('LOGIN_MAX_ATTEMPTS')) define('LOGIN_MAX_ATTEMPTS', (int)(getenv('LOGIN_MAX_ATTEMPTS') ?: 5));
+if(!defined('LOGIN_LOCK_MINUTES')) define('LOGIN_LOCK_MINUTES', (int)(getenv('LOGIN_LOCK_MINUTES') ?: 15));
+if(!defined('CAPTCHA_SITE_KEY')) define('CAPTCHA_SITE_KEY', getenv('CAPTCHA_SITE_KEY') ?: '');
+if(!defined('CAPTCHA_SECRET_KEY')) define('CAPTCHA_SECRET_KEY', getenv('CAPTCHA_SECRET_KEY') ?: '');
+if(!defined('MAX_LOGIN_ATTEMPTS')) define('MAX_LOGIN_ATTEMPTS', LOGIN_MAX_ATTEMPTS);
+if(!defined('LOGIN_LOCK_TIME')) define('LOGIN_LOCK_TIME', LOGIN_LOCK_MINUTES * 60);
+if(!defined('APP_ENV')) define('APP_ENV', getenv('APP_ENV') ?: 'production');
+if(!defined('APP_DEBUG')) define('APP_DEBUG', filter_var(getenv('APP_DEBUG') ?: false, FILTER_VALIDATE_BOOLEAN));

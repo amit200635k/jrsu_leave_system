@@ -1,0 +1,4 @@
+<?php include APP_PATH.'/resources/views/layouts/main.php'; ?>
+<div class="card"><div class="card-header"><h3>My Reports</h3> <a href="<?= APP_URL ?>my-reports/export?format=excel" class="btn btn-success btn-sm">Excel</a> <a href="<?= APP_URL ?>my-reports/export?format=pdf" class="btn btn-danger btn-sm">PDF</a></div><div class="card-body"><table id="myReportTable" class="table table-bordered"><thead><tr><th>Leave Type</th><th>Sanctioned</th><th>Taken</th><th>Remaining</th></tr></thead><tbody><?php foreach($summary as $s): ?><tr><td><?= e($s['leave_code']) ?></td><td><?= (int)$s['sanctioned_days'] ?></td><td><?= (int)$s['taken'] ?></td><td><?= (int)$s['remaining'] ?></td></tr><?php endforeach; ?></tbody></table></div></div>
+<script>$(function(){$('#myReportTable').DataTable({dom:'Blfrtip',buttons:['csvHtml5','excelHtml5','pdfHtml5'],responsive:true});});</script>
+<?php include APP_PATH.'/resources/views/layouts/footer.php'; ?>

@@ -1,0 +1,5 @@
+<?php include APP_PATH.'/resources/views/layouts/main.php'; ?>
+<div class="card"><div class="card-header d-flex justify-content-between"><h3>Leave Records</h3><a href="<?= APP_URL ?>leaves/create" class="btn btn-primary btn-sm" style="border-radius:8px; box-shadow:0 2px 8px rgba(79,70,229,0.2);"><i class="fas fa-plus me-1"></i>Add Leave</a></div>
+<div class="card-body"><table id="dt" class="table table-bordered"><thead><tr><th>ID</th><th>Faculty</th><th>Emp ID</th><th>Year</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Action</th></tr></thead></table></div></div>
+<script>$(function(){$('#dt').DataTable({processing:true,serverSide:true,ajax:'<?= APP_URL ?>api/leaves',columns:[{data:'id'},{data:'faculty_name'},{data:'employee_id'},{data:'year_name'},{data:'leave_code'},{data:'from_date'},{data:'to_date'},{data:'number_of_days'},{data:'action',orderable:false,searchable:false}],dom:'Blfrtip',buttons:['copyHtml5','csvHtml5','excelHtml5','pdfHtml5','print'],responsive:true,pageLength:25});});</script>
+<?php include APP_PATH.'/resources/views/layouts/footer.php'; ?>
